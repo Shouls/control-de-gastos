@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { dinero } from "@/lib/formato";
 import { cerrarSesion } from "./login/actions";
@@ -24,6 +25,11 @@ export default async function Inicio() {
     .eq("activa", true)
     .order("alias")
     .returns<Tarjeta[]>();
+
+  const { count: importados } = await supabase
+    .from("movimientos")
+    .select("id", { count: "exact", head: true })
+    .eq("origen", "importado");
 
   return (
     <main className="mx-auto flex max-w-xl flex-col gap-4 p-4">
@@ -62,6 +68,15 @@ export default async function Inicio() {
           </li>
         ))}
       </ul>
+
+      {importados === 0 && (
+        <Link
+          href="/importar"
+          className="rounded-xl border border-dashed border-slate-300 p-4 text-center font-medium text-slate-700"
+        >
+          Importar historial del Excel
+        </Link>
+      )}
 
       <p className="text-sm text-slate-500">
         Pronto: saldo del periodo, disponible, diferido a meses y pago final.

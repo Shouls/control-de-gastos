@@ -44,7 +44,8 @@ Hecha con Next.js, TypeScript y Tailwind. Los datos viven en Supabase (Postgres)
    ```
 
 3. Abre http://localhost:3000 y pulsa **Entrar con Google**. La primera vez se crean tus tarjetas, personas y categorías.
-4. Ya que entraste, puedes desactivar nuevos registros en **Authentication > Sign In / Providers > "Allow new users to sign up"**. De todos modos, la app rechaza cualquier cuenta distinta a `CORREO_PERMITIDO`.
+4. En el inicio pulsa **Importar historial del Excel** y sube "Pagos Tarjetas Documento Oficial.xlsx". Verás un resumen de lo que se va a importar y nada se guarda hasta que confirmes. La importación se hace una sola vez y en una sola transacción.
+5. Ya que entraste, puedes desactivar nuevos registros en **Authentication > Sign In / Providers > "Allow new users to sign up"**. De todos modos, la app rechaza cualquier cuenta distinta a `CORREO_PERMITIDO`.
 
 ## Datos
 
