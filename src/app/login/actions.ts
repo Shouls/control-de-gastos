@@ -4,22 +4,18 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-export async function enviarEnlace(formData: FormData) {
-  const correo = String(formData.get("correo") ?? "").trim().toLowerCase();
-  if (!correo) redirect("/login?error=correo");
-
-  // Solo el correo autorizado puede entrar (la app es personal).
-  const permitido = process.env.CORREO_PERMITIDO?.trim().toLowerCase();
-  if (permitido && correo !== permitido) redirect("/login?error=no-autorizado");
-
+export async function entrarConGoogle() {
   const origen = (await headers()).get("origin") ?? process.env.NEXT_PUBLIC_SITE_URL ?? "";
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithOtp({
-    email: correo,
-    options: { emailRedirectTo: `${origen}/auth/callback` },
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: `${origen}/auth/callback`,
+      queryParams: { prompt: "select_account" },
+    },
   });
-  if (error) redirect("/login?error=envio");
-  redirect("/login?enviado=1");
+  if (error || !data.url) redirect("/login?error=google");
+  redirect(data.url);
 }
 
 export async function cerrarSesion() {
